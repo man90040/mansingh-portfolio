@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react"
 
 import LanguageSwitcher from "./LanguageSwitcher"
 import ThemeSwitcher from "./ThemeSwitcher"
+import CVDownload from "./CVDownload"
 
 const links = [
   "home",
@@ -52,6 +53,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <ThemeSwitcher />
+          <CVDownload compact />
 
           <button
             className="p-2 lg:hidden"

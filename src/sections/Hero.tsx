@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 
 import { profile } from "../data/profile"
+import CVDownload from "../components/CVDownload"
 
 export default function Hero() {
   const { t } = useTranslation()
@@ -72,12 +73,13 @@ export default function Hero() {
           </div>
 
           <div className="mt-9 flex flex-wrap gap-3">
+            <CVDownload />
             <a
               href="#projects"
               className="flex items-center gap-2 rounded-xl px-6 py-4 text-sm font-bold"
               style={{
-                background: "var(--accent)",
-                color: "var(--background)",
+                border: "1px solid var(--border)",
+                color: "var(--text-primary)",
               }}
             >
               {t("hero.projects")}
