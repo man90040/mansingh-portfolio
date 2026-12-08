@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "experience": "Expérience",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "contact": "Contact"
+  },
+  "hero": {
+    "status": "Ouvert aux opportunités professionnelles",
+    "greeting": "Bonjour, je suis",
+    "role": "Ingénieur logiciel et développeur Android",
+    "description": "Je développe des applications mobiles, des logiciels automobiles et des solutions basées sur les données, en privilégiant la performance, l'évolutivité et l'expérience utilisateur.",
+    "location": "Berlin, Allemagne",
+    "relocation": "Mobile géographiquement",
+    "viewCV": "Voir mon CV",
+    "projects": "Découvrir mes projets",
+    "contact": "Me contacter",
+    "years": "Années d'expérience",
+    "users": "Utilisateurs quotidiens d'E-Challan",
+    "automotive": "Ingénierie automobile"
+  }
+}

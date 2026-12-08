@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "about": "Über mich",
+    "experience": "Berufserfahrung",
+    "projects": "Projekte",
+    "skills": "Kenntnisse",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "status": "Offen für berufliche Möglichkeiten",
+    "greeting": "Hallo, ich bin",
+    "role": "Softwareentwickler und Android-Entwickler",
+    "description": "Ich entwickle zuverlässige mobile Anwendungen, Automotive-Software und datenbasierte Lösungen mit Fokus auf Leistung, Skalierbarkeit und Benutzerfreundlichkeit.",
+    "location": "Berlin, Deutschland",
+    "relocation": "Umzugsbereit",
+    "viewCV": "Lebenslauf ansehen",
+    "projects": "Projekte entdecken",
+    "contact": "Kontakt aufnehmen",
+    "years": "Jahre Berufserfahrung",
+    "users": "Tägliche E-Challan-Nutzer",
+    "automotive": "Automotive-Entwicklung"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "hero": {
+    "status": "Available for opportunities",
+    "greeting": "Hi, I'm",
+    "role": "Software Engineer & Android Developer",
+    "description": "Building reliable mobile applications, automotive software and data-driven solutions with a focus on performance, scalability and user experience.",
+    "location": "Berlin, Germany",
+    "relocation": "Open to relocation",
+    "viewCV": "View my CV",
+    "projects": "Explore projects",
+    "contact": "Contact me",
+    "years": "Years of experience",
+    "users": "Daily E-Challan users",
+    "automotive": "Automotive engineering"
+  }
+}
