@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 
 import { projects } from "../data/projects"
+import { personalProjects } from "../data/personalProjects"
 import type { Language } from "../data/projects"
 
 const labels = {
@@ -67,9 +68,12 @@ export default function Projects() {
   const [filter, setFilter] = useState<Filter>("all")
   const [expanded, setExpanded] = useState<string[]>([])
 
-  const filteredProjects = projects.filter(
-    (project) => filter === "all" || project.type === filter
-  )
+ const filteredProjects = [
+  ...projects,
+  ...personalProjects,
+].filter(
+  (project) => filter === "all" || project.type === filter
+)
 
   function toggleProject(id: string) {
     setExpanded((previous) =>
@@ -130,7 +134,7 @@ export default function Projects() {
         )}
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-stretch gap-6 lg:grid-cols-2">
         {filteredProjects.map((project) => {
           const isExpanded = expanded.includes(project.id)
 
@@ -141,7 +145,7 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className="rounded-3xl border p-7"
+              className="flex h-full flex-col rounded-3xl border p-7 transition-shadow duration-300 hover:shadow-lg"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -185,7 +189,7 @@ export default function Projects() {
               </p>
 
               <p
-                className="mt-5 leading-relaxed"
+                className="mt-5 min-h-[80px] leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
                 {project.description[language]}
@@ -196,38 +200,40 @@ export default function Projects() {
               </h4>
 
               <div className="flex flex-wrap gap-2">
-                {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-lg border px-3 py-1.5 text-xs"
-                    style={{
-                      borderColor: "var(--border)",
-                      color: "var(--text-secondary)",
-                    }}
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
+  {project.technologies.map((technology) => (
+    <span
+      key={technology}
+      className="rounded-lg border px-3 py-1.5 text-xs"
+      style={{
+        borderColor: "var(--border)",
+        color: "var(--text-secondary)",
+      }}
+    >
+      {technology}
+    </span>
+  ))}
+</div>
 
-              <button
-                onClick={() => toggleProject(project.id)}
-                aria-expanded={isExpanded}
-                className="mt-7 flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold"
-                style={{
-                  borderColor: "var(--border)",
-                  color: "var(--accent)",
-                }}
-              >
-                {isExpanded ? text.hide : text.details}
+<div className="mt-auto pt-7" />
 
-                <ChevronDown
-                  size={18}
-                  className={`transition-transform ${
-                    isExpanded ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
+<button
+  onClick={() => toggleProject(project.id)}
+  aria-expanded={isExpanded}
+  className="flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold"
+  style={{
+    borderColor: "var(--border)",
+    color: "var(--accent)",
+  }}
+>
+  {isExpanded ? text.hide : text.details}
+
+  <ChevronDown
+    size={18}
+    className={`transition-transform ${
+      isExpanded ? "rotate-180" : ""
+    }`}
+  />
+</button>
 
               {isExpanded && (
                 <div className="mt-5 space-y-3">
@@ -253,18 +259,36 @@ export default function Projects() {
                 </div>
               )}
 
-              {project.website && (
-                <a
-                  href={project.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold"
-                  style={{ color: "var(--accent)" }}
-                >
-                  {text.website}
-                  <ExternalLink size={15} />
-                </a>
-              )}
+              <div className="mt-6 flex min-h-[24px] items-center">
+  {project.website ? (
+    <a
+      href={project.website}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 text-sm font-semibold"
+      style={{ color: "var(--accent)" }}
+    >
+      {project.type === "personal"
+        ? "GitHub"
+        : text.website}
+
+      <ExternalLink size={15} />
+    </a>
+  ) : (
+    <span
+      className="text-sm"
+      style={{ color: "var(--text-secondary)" }}
+    >
+      {project.type === "professional"
+        ? {
+            en: "Commercial project",
+            fr: "Projet professionnel",
+            de: "Berufliches Projekt",
+          }[language]
+        : null}
+    </span>
+  )}
+</div>
             </motion.article>
           )
         })}
