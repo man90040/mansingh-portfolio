@@ -26,7 +26,7 @@ export const experience = [
   {
     id: "sellcraft",
     company: "Sellcraft Global Solutions Pvt. Ltd.",
-    period: "04/2022 – 04/2023",
+    period: "04/2022 – 11/2022",
     location: "India",
     client: "Tata Consultancy Services / Nissan",
     role: {
@@ -64,22 +64,29 @@ export const experience = [
     technologies: ["Android SDK", "Java", "XML"],
   },
   {
-    id: "quagnitia",
-    company: "Quagnitia Systems Pvt. Ltd.",
-    period: "01/2020 – 01/2021",
-    location: "India",
-    role: {
-      en: "Android Developer Intern",
-      fr: "Développeur Android stagiaire",
-      de: "Praktikant Android-Entwicklung",
-    },
-    description: {
-      en: "Gained practical experience in Android application development and mobile software engineering.",
-      fr: "Acquisition d'une expérience pratique en développement Android et en ingénierie logicielle mobile.",
-      de: "Sammlung praktischer Erfahrungen in der Android-Entwicklung und mobilen Softwareentwicklung.",
-    },
-    technologies: ["Android", "Java", "XML"],
+  id: "quagnitia",
+  company: "Quagnitia Learning Pvt. Ltd.",
+  period: "01/2020 – 01/2021",
+  location: "India",
+  role: {
+    en: "Junior Android Developer",
+    fr: "Développeur Android junior",
+    de: "Junior Android-Entwickler",
   },
+  description: {
+    en: "Developed reusable Android UI components and application features using Java, Android SDK, XML, REST APIs and Firebase. Collaborated with senior developers on debugging, testing and application maintenance.",
+    fr: "Développement de composants Android réutilisables et de fonctionnalités avec Java, Android SDK, XML, API REST et Firebase. Collaboration avec les développeurs seniors pour le débogage, les tests et la maintenance.",
+    de: "Entwicklung wiederverwendbarer Android-UI-Komponenten und Anwendungsfunktionen mit Java, Android SDK, XML, REST-APIs und Firebase. Zusammenarbeit mit erfahrenen Entwicklern bei Debugging, Tests und Anwendungswartung.",
+  },
+  technologies: [
+    "Android SDK",
+    "Java",
+    "XML",
+    "REST APIs",
+    "Firebase",
+  ],
+},
+
   {
     id: "qsp",
     company: "QSP Technologies",
