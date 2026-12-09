@@ -1,5 +1,5 @@
 
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react"
+import { Code2, Briefcase, Mail, ArrowUp } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 const translations = {
@@ -62,7 +62,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <Github size={22} />
+              <Code2 size={22} />
             </a>
 
             <a
@@ -71,7 +71,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             >
-              <Linkedin size={22} />
+              <Briefcase size={22} />
             </a>
 
             <a

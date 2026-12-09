@@ -4,8 +4,8 @@ import { motion } from "motion/react"
 import {
   Mail,
   Phone,
-  Linkedin,
-  Github,
+  Briefcase,
+  Code2,
   MapPin,
   ArrowUpRight,
   BriefcaseBusiness,
@@ -74,13 +74,13 @@ export default function Contact() {
       href: "tel:+491783584869",
     },
     {
-      icon: Linkedin,
+      icon: Briefcase,
       label: "LinkedIn",
       value: "Mansingh Suryavanshi",
       href: "https://www.linkedin.com/in/ermansingh/",
     },
     {
-      icon: Github,
+      icon: Code2,
       label: "GitHub",
       value: "man90040",
       href: "https://github.com/man90040",
