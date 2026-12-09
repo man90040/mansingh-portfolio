@@ -109,15 +109,8 @@ export default function Hero() {
             borderColor: "var(--border)",
           }}
         >
-          <div
-            className="mb-8 flex h-24 w-24 items-center justify-center rounded-3xl text-4xl font-bold"
-            style={{
-              background: "var(--accent)",
-              color: "var(--background)",
-            }}
-          >
-            <div
-  className="mb-8 h-32 w-32 overflow-hidden rounded-3xl border-2 shadow-lg"
+         <div
+  className="mb-8 h-40 w-40 overflow-hidden rounded-3xl border-2 shadow-lg"
   style={{ borderColor: "var(--accent)" }}
 >
   <img
@@ -125,8 +118,7 @@ export default function Hero() {
     alt="Mansingh Suryavanshi"
     className="h-full w-full object-cover object-top"
   />
-</div>ß
-          </div>
+</div>
 
           <div className="space-y-5">
             {[
