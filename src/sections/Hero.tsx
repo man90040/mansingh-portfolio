@@ -116,7 +116,16 @@ export default function Hero() {
               color: "var(--background)",
             }}
           >
-            MS
+            <div
+  className="mb-8 h-32 w-32 overflow-hidden rounded-3xl border-2 shadow-lg"
+  style={{ borderColor: "var(--accent)" }}
+>
+  <img
+    src={`${import.meta.env.BASE_URL}images/profile.jpg`}
+    alt="Mansingh Suryavanshi"
+    className="h-full w-full object-cover object-top"
+  />
+</div>ß
           </div>
 
           <div className="space-y-5">
