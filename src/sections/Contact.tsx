@@ -1,15 +1,8 @@
+import { FaGithub, FaLinkedin } from "react-icons/fa"
 
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import {
-  Mail,
-  Phone,
-  Briefcase,
-  Code2,
-  MapPin,
-  ArrowUpRight,
-  BriefcaseBusiness,
-} from "lucide-react"
+import { Mail, Phone, MapPin, ArrowUpRight, BriefcaseBusiness } from "lucide-react"
 import CVDownload from "../components/CVDownload"
 
 const translations = {
@@ -74,13 +67,13 @@ export default function Contact() {
       href: "tel:+491783584869",
     },
     {
-      icon: Briefcase,
+      icon: FaLinkedin,
       label: "LinkedIn",
       value: "Mansingh Suryavanshi",
       href: "https://www.linkedin.com/in/ermansingh/",
     },
     {
-      icon: Code2,
+      icon: FaGithub,
       label: "GitHub",
       value: "man90040",
       href: "https://github.com/man90040",

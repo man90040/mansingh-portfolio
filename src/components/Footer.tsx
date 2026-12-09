@@ -1,5 +1,6 @@
+import { FaGithub, FaLinkedin } from "react-icons/fa"
 
-import { Code2, Briefcase, Mail, ArrowUp } from "lucide-react"
+import { Mail, ArrowUp } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 const translations = {
@@ -62,7 +63,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="GitHub"
             >
-              <Code2 size={22} />
+              <FaGithub size={22} />
             </a>
 
             <a
@@ -71,7 +72,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             >
-              <Briefcase size={22} />
+              <FaLinkedin size={22} />
             </a>
 
             <a
