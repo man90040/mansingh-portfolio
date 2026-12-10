@@ -210,6 +210,7 @@ export const personalProjects: Project[] = [
   {
     id: "retailiq",
     name: "RetailIQ",
+    website: "https://github.com/man90040/RetailIQ-Analytics",
     type: "personal",
 
     category: {
