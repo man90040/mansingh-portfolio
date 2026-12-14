@@ -7,6 +7,8 @@ import {
   Building2,
 } from "lucide-react"
 
+import { useRegion } from "../context/RegionContext"
+
 const translations = {
   en: {
     label: "GET TO KNOW ME",
@@ -17,7 +19,6 @@ const translations = {
       "My expertise includes Kotlin, Java, Android SDK, modern application architecture, API integration, offline data management and performance optimization.",
       "I enjoy solving practical business problems through reliable software. My experience includes government traffic enforcement systems, automotive keyboard frameworks and enterprise field-service CRM applications.",
       "Alongside mobile engineering, I am expanding my capabilities in data analytics, SQL, Python and business intelligence through independent hands-on projects.",
-      "Currently based in Berlin, Germany, I am open to software engineering opportunities and relocation across Germany.",
     ],
     areas: [
       "Mobile Engineering",
@@ -40,7 +41,6 @@ const translations = {
       "Mes compétences comprennent Kotlin, Java, Android SDK, les architectures modernes, l'intégration d'API, la gestion des données hors ligne et l'optimisation des performances.",
       "J'aime résoudre des problèmes concrets grâce à des logiciels fiables. Mon expérience couvre les systèmes de contrôle routier, les frameworks de clavier automobile et les applications CRM de terrain.",
       "En parallèle, je développe mes compétences en analyse de données, SQL, Python et business intelligence à travers des projets indépendants.",
-      "Actuellement basé à Berlin, je suis ouvert aux opportunités professionnelles et à la mobilité dans toute l'Allemagne.",
     ],
     areas: [
       "Ingénierie mobile",
@@ -63,7 +63,6 @@ const translations = {
       "Meine Fachkenntnisse umfassen Kotlin, Java, Android SDK, moderne Softwarearchitekturen, API-Integration, Offline-Datenverwaltung und Performance-Optimierung.",
       "Ich löse gerne praktische Geschäftsprobleme durch zuverlässige Software. Meine Erfahrung umfasst Verkehrsüberwachungssysteme, Automotive-Tastatur-Frameworks und CRM-Anwendungen für den Außendienst.",
       "Neben der mobilen Softwareentwicklung erweitere ich meine Kenntnisse in Datenanalyse, SQL, Python und Business Intelligence durch eigenständige Projekte.",
-      "Derzeit lebe ich in Berlin und bin offen für berufliche Möglichkeiten sowie einen Umzug innerhalb Deutschlands.",
     ],
     areas: [
       "Mobile Softwareentwicklung",
@@ -87,15 +86,29 @@ const icons = [
 
 export default function About() {
   const { i18n } = useTranslation()
+  const { region, loading } = useRegion()
 
   const currentLanguage = i18n.language.split("-")[0]
 
   const language =
-    currentLanguage === "fr" || currentLanguage === "de"
-      ? currentLanguage
+    region === "germany" && currentLanguage === "de"
+      ? "de"
       : "en"
 
   const text = translations[language]
+
+  const regionalParagraph =
+    region === "india"
+      ? "I am open to challenging software engineering opportunities, with a preference for Pune, and flexible regarding relocation and remote work."
+      : region === "germany"
+        ? language === "de"
+          ? "Derzeit lebe ich in Berlin und bin offen für berufliche Möglichkeiten sowie einen Umzug innerhalb Deutschlands."
+          : "Currently based in Berlin, Germany, I am open to software engineering opportunities and relocation across Germany."
+        : "I am open to international software engineering opportunities, remote collaboration and relocation, with a strong interest in building impactful technology products."
+
+  const paragraphs = loading
+    ? text.paragraphs
+    : [...text.paragraphs, regionalParagraph]
 
   const stats = [
     { value: "5+", label: text.years },
@@ -132,11 +145,13 @@ export default function About() {
             </h3>
 
             <div className="space-y-5">
-              {text.paragraphs.map((paragraph, index) => (
+              {paragraphs.map((paragraph, index) => (
                 <p
                   key={index}
                   className="leading-relaxed"
-                  style={{ color: "var(--text-secondary)" }}
+                  style={{
+                    color: "var(--text-secondary)",
+                  }}
                 >
                   {paragraph}
                 </p>
@@ -164,7 +179,9 @@ export default function About() {
 
                   <p
                     className="mt-3 text-sm leading-relaxed"
-                    style={{ color: "var(--text-secondary)" }}
+                    style={{
+                      color: "var(--text-secondary)",
+                    }}
                   >
                     {stat.label}
                   </p>
@@ -180,7 +197,9 @@ export default function About() {
                   <div
                     key={area}
                     className="flex flex-col gap-3 rounded-2xl border p-5"
-                    style={{ borderColor: "var(--border)" }}
+                    style={{
+                      borderColor: "var(--border)",
+                    }}
                   >
                     <Icon
                       size={26}

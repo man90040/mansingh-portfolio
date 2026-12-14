@@ -10,10 +10,35 @@ import {
 } from "lucide-react"
 
 import { profile } from "../data/profile"
+import { useRegion } from "../context/RegionContext"
 import CVDownload from "../components/CVDownload"
 
 export default function Hero() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { region, config, loading } = useRegion()
+
+  const isGerman =
+    region === "germany" &&
+    i18n.language.split("-")[0] === "de"
+
+  const status =
+    region === "india"
+      ? config.headline
+      : region === "germany"
+        ? isGerman
+          ? "Offen für neue Herausforderungen"
+          : "Open to Work"
+        : "Open to Global Opportunities"
+
+  const location =
+    region === "germany" && isGerman
+      ? "Berlin, Deutschland"
+      : config.location
+
+  const relocation =
+    region === "germany" && isGerman
+      ? "Deutschlandweit umzugsbereit"
+      : config.relocation
 
   return (
     <section
@@ -27,16 +52,18 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <div
-            className="mb-7 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium"
-            style={{
-              color: "var(--accent)",
-              borderColor: "var(--border)",
-            }}
-          >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-            {t("hero.status")}
-          </div>
+          {!loading && (
+            <div
+              className="mb-7 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium"
+              style={{
+                color: "var(--accent)",
+                borderColor: "var(--border)",
+              }}
+            >
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+              {status}
+            </div>
+          )}
 
           <p
             className="mb-3 text-xl"
@@ -59,21 +86,34 @@ export default function Hero() {
 
           <p
             className="mt-5 max-w-xl text-base leading-relaxed md:text-lg"
-            style={{ color: "var(--text-secondary)" }}
+            style={{
+              color: "var(--text-secondary)",
+            }}
           >
             {t("hero.description")}
           </p>
 
-          <div
-            className="mt-6 flex items-center gap-2 text-sm"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            <MapPin size={17} />
-            {t("hero.location")} · {t("hero.relocation")}
-          </div>
+          {!loading && (
+            <div
+              className="mt-6 flex items-start gap-2 text-sm"
+              style={{
+                color: "var(--text-secondary)",
+              }}
+            >
+              <MapPin
+                size={17}
+                className="mt-0.5 shrink-0"
+              />
+
+              <span>
+                {location} · {relocation}
+              </span>
+            </div>
+          )}
 
           <div className="mt-9 flex flex-wrap gap-3">
             <CVDownload />
+
             <a
               href="#projects"
               className="flex items-center gap-2 rounded-xl px-6 py-4 text-sm font-bold"
@@ -91,7 +131,9 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-xl border px-6 py-4 text-sm font-semibold"
-              style={{ borderColor: "var(--border)" }}
+              style={{
+                borderColor: "var(--border)",
+              }}
             >
               <GitBranch size={19} />
               GitHub
@@ -109,22 +151,24 @@ export default function Hero() {
             borderColor: "var(--border)",
           }}
         >
-         <div
-  className="mb-8 h-40 w-40 overflow-hidden rounded-3xl border-2 shadow-lg"
-  style={{ borderColor: "var(--accent)" }}
->
-  <img
-    src={`${import.meta.env.BASE_URL}images/profile.jpg`}
-    alt="Mansingh Suryavanshi"
-    className="h-full w-full object-cover object-top"
-  />
-</div>
+          <div
+            className="mb-8 h-40 w-40 overflow-hidden rounded-3xl border-2 shadow-lg"
+            style={{
+              borderColor: "var(--accent)",
+            }}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}images/profile.jpg`}
+              alt="Mansingh Suryavanshi"
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
 
           <div className="space-y-5">
             {[
               {
                 icon: Code2,
-                value: "5+",
+                value: profile.experience,
                 label: t("hero.years"),
               },
               {
@@ -141,23 +185,32 @@ export default function Hero() {
               <div
                 key={value}
                 className="flex items-center gap-5 rounded-2xl border p-5"
-                style={{ borderColor: "var(--border)" }}
+                style={{
+                  borderColor: "var(--border)",
+                }}
               >
                 <Icon
                   size={28}
-                  style={{ color: "var(--accent)" }}
+                  style={{
+                    color: "var(--accent)",
+                  }}
                 />
 
                 <div>
                   <p
                     className="text-3xl font-bold"
-                    style={{ color: "var(--accent)" }}
+                    style={{
+                      color: "var(--accent)",
+                    }}
                   >
                     {value}
                   </p>
+
                   <p
                     className="mt-1 text-sm"
-                    style={{ color: "var(--text-secondary)" }}
+                    style={{
+                      color: "var(--text-secondary)",
+                    }}
                   >
                     {label}
                   </p>

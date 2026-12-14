@@ -1,7 +1,9 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa"
-
 import { Mail, ArrowUp } from "lucide-react"
 import { useTranslation } from "react-i18next"
+
+import { useRegion } from "../context/RegionContext"
+import { profile } from "../data/profile"
 
 const translations = {
   en: {
@@ -26,9 +28,15 @@ const translations = {
 
 export default function Footer() {
   const { i18n } = useTranslation()
+  const { region } = useRegion()
 
-  const language = i18n.language.split("-")[0] as keyof typeof translations
-  const t = translations[language] || translations.en
+  const language =
+    region === "germany" &&
+    i18n.language.split("-")[0] === "de"
+      ? "de"
+      : "en"
+
+  const t = translations[language]
 
   return (
     <footer
@@ -42,7 +50,7 @@ export default function Footer() {
               className="text-xl font-bold"
               style={{ color: "var(--text-primary)" }}
             >
-              Mansingh Suryavanshi
+              {profile.name}
             </h3>
 
             <p
@@ -58,7 +66,7 @@ export default function Footer() {
             style={{ color: "var(--text-secondary)" }}
           >
             <a
-              href="https://github.com/man90040"
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -67,7 +75,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/ermansingh/"
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -76,7 +84,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="mailto:man90040@gmail.com"
+              href={`mailto:${profile.email}`}
               aria-label="Email"
             >
               <Mail size={22} />
@@ -84,7 +92,10 @@ export default function Footer() {
 
             <button
               onClick={() =>
-                window.scrollTo({ top: 0, behavior: "smooth" })
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                })
               }
               className="rounded-xl border p-2"
               style={{ borderColor: "var(--border)" }}
@@ -104,7 +115,7 @@ export default function Footer() {
           }}
         >
           <p>
-            © {new Date().getFullYear()} Mansingh Suryavanshi.
+            © {new Date().getFullYear()} {profile.name}.
             {" "}{t.rights}
           </p>
 

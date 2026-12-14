@@ -1,9 +1,17 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa"
-
 import { useTranslation } from "react-i18next"
 import { motion } from "motion/react"
-import { Mail, Phone, MapPin, ArrowUpRight, BriefcaseBusiness } from "lucide-react"
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ArrowUpRight,
+  BriefcaseBusiness,
+} from "lucide-react"
+
 import CVDownload from "../components/CVDownload"
+import { useRegion } from "../context/RegionContext"
+import { profile } from "../data/profile"
 
 const translations = {
   en: {
@@ -12,35 +20,28 @@ const translations = {
     email: "Email",
     phone: "Phone",
     location: "Location",
-    city: "Berlin, Germany",
-    availability: "Available for work",
-    relocation: "Open to relocation across Germany",
     cta: "Have an opportunity in mind?",
     description: "I would love to discuss how my experience can contribute to your team.",
     button: "Send me an email",
   },
+
   de: {
     heading: "Kontakt",
     subtitle: "Offen für neue berufliche Möglichkeiten, Zusammenarbeit und spannende technische Herausforderungen.",
     email: "E-Mail",
     phone: "Telefon",
     location: "Standort",
-    city: "Berlin, Deutschland",
-    availability: "Ab sofort verfügbar",
-    relocation: "Umzugsbereit innerhalb Deutschlands",
     cta: "Haben Sie eine passende Stelle?",
     description: "Gerne bespreche ich, wie ich meine Erfahrung in Ihr Team einbringen kann.",
     button: "E-Mail senden",
   },
+
   fr: {
     heading: "Contact",
     subtitle: "Ouvert à de nouvelles opportunités, collaborations et défis techniques.",
     email: "E-mail",
     phone: "Téléphone",
     location: "Localisation",
-    city: "Berlin, Allemagne",
-    availability: "Disponible immédiatement",
-    relocation: "Mobile dans toute l'Allemagne",
     cta: "Vous avez une opportunité ?",
     description: "Je serais ravi de discuter de la manière dont mon expérience pourrait contribuer à votre équipe.",
     button: "Envoyer un e-mail",
@@ -49,34 +50,61 @@ const translations = {
 
 export default function Contact() {
   const { i18n } = useTranslation()
+  const { region, config, loading } = useRegion()
 
-  const language = i18n.language.split("-")[0] as keyof typeof translations
-  const t = translations[language] || translations.en
+  const isGerman =
+    region === "germany" &&
+    i18n.language.split("-")[0] === "de"
+
+  const language = isGerman ? "de" : "en"
+  const t = translations[language]
+
+  const location = isGerman
+    ? "Berlin, Deutschland"
+    : config.location
+
+  const relocation = isGerman
+    ? "Deutschlandweit umzugsbereit"
+    : config.relocation
+
+  const availability =
+    region === "india"
+      ? config.headline
+      : isGerman
+        ? "Für Vorstellungsgespräche verfügbar"
+        : config.availability
 
   const contacts = [
     {
       icon: Mail,
       label: t.email,
-      value: "man90040@gmail.com",
-      href: "mailto:man90040@gmail.com",
+      value: profile.email,
+      href: `mailto:${profile.email}`,
     },
-    {
-      icon: Phone,
-      label: t.phone,
-      value: "+49 178 3584869",
-      href: "tel:+491783584869",
-    },
+
+    ...(!loading
+      ? [
+          {
+            icon: Phone,
+            label: t.phone,
+            value: config.displayPhone,
+            href: `tel:${config.phone}`,
+          },
+        ]
+      : []),
+
     {
       icon: FaLinkedin,
       label: "LinkedIn",
-      value: "Mansingh Suryavanshi",
-      href: "https://www.linkedin.com/in/ermansingh/",
+      value: profile.name,
+      href: profile.linkedin,
     },
+
     {
       icon: FaGithub,
       label: "GitHub",
       value: "man90040",
-      href: "https://github.com/man90040",
+      href: profile.github,
     },
   ]
 
@@ -108,11 +136,16 @@ export default function Contact() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="grid gap-4 sm:grid-cols-2">
+
           {contacts.map((contact) => (
             <motion.a
               key={contact.label}
               href={contact.href}
-              target={contact.href.startsWith("https") ? "_blank" : undefined}
+              target={
+                contact.href.startsWith("https")
+                  ? "_blank"
+                  : undefined
+              }
               rel="noopener noreferrer"
               whileHover={{ y: -4 }}
               className="group min-w-0 rounded-2xl border p-5 transition-shadow hover:shadow-lg"
@@ -130,56 +163,69 @@ export default function Contact() {
                 <ArrowUpRight
                   size={18}
                   className="opacity-50 transition-opacity group-hover:opacity-100"
-                  style={{ color: "var(--text-secondary)" }}
+                  style={{
+                    color: "var(--text-secondary)",
+                  }}
                 />
               </div>
 
               <p
                 className="mb-1 text-sm"
-                style={{ color: "var(--text-secondary)" }}
+                style={{
+                  color: "var(--text-secondary)",
+                }}
               >
                 {contact.label}
               </p>
 
               <p
                 className="break-words font-semibold"
-                style={{ color: "var(--text-primary)" }}
+                style={{
+                  color: "var(--text-primary)",
+                }}
               >
                 {contact.value}
               </p>
             </motion.a>
           ))}
 
-          <div
-            className="rounded-2xl border p-5 sm:col-span-2"
-            style={{
-              background: "var(--surface)",
-              borderColor: "var(--border)",
-            }}
-          >
-            <div className="flex items-center gap-3">
-              <MapPin
-                size={22}
-                style={{ color: "var(--accent)" }}
-              />
+          {!loading && (
+            <div
+              className="rounded-2xl border p-5 sm:col-span-2"
+              style={{
+                background: "var(--surface)",
+                borderColor: "var(--border)",
+              }}
+            >
+              <div className="flex items-center gap-3">
+                <MapPin
+                  size={22}
+                  className="shrink-0"
+                  style={{ color: "var(--accent)" }}
+                />
 
-              <div>
-                <p
-                  className="font-semibold"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {t.city}
-                </p>
+                <div>
+                  <p
+                    className="font-semibold"
+                    style={{
+                      color: "var(--text-primary)",
+                    }}
+                  >
+                    {location}
+                  </p>
 
-                <p
-                  className="text-sm"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {t.relocation}
-                </p>
+                  <p
+                    className="text-sm"
+                    style={{
+                      color: "var(--text-secondary)",
+                    }}
+                  >
+                    {relocation}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
 
         <motion.div
@@ -192,32 +238,40 @@ export default function Contact() {
             borderColor: "var(--border)",
           }}
         >
-          <div
-            className="mb-6 flex items-center gap-2 text-sm font-medium"
-            style={{ color: "var(--accent)" }}
-          >
-            <span className="h-2.5 w-2.5 rounded-full bg-green-500" />
-            <BriefcaseBusiness size={17} />
-            {t.availability}
-          </div>
+          {!loading && (
+            <div
+              className="mb-6 flex items-center gap-2 text-sm font-medium"
+              style={{ color: "var(--accent)" }}
+            >
+              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-green-500" />
+
+              <BriefcaseBusiness size={17} />
+
+              {availability}
+            </div>
+          )}
 
           <h3
             className="mb-4 text-3xl font-bold"
-            style={{ color: "var(--text-primary)" }}
+            style={{
+              color: "var(--text-primary)",
+            }}
           >
             {t.cta}
           </h3>
 
           <p
             className="mb-8 leading-relaxed"
-            style={{ color: "var(--text-secondary)" }}
+            style={{
+              color: "var(--text-secondary)",
+            }}
           >
             {t.description}
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="mailto:man90040@gmail.com"
+              href={`mailto:${profile.email}`}
               className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold"
               style={{
                 background: "var(--accent)",

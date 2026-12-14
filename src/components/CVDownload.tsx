@@ -7,6 +7,9 @@ import {
   FileText,
 } from "lucide-react"
 
+import { useRegion } from "../context/RegionContext"
+import { profile } from "../data/profile"
+
 const translations = {
   en: {
     button: "Download CV",
@@ -15,14 +18,6 @@ const translations = {
     german: "German CV",
     view: "View CV",
     download: "Download CV",
-  },
-  fr: {
-    button: "Télécharger le CV",
-    heading: "Choisir votre CV",
-    english: "CV en anglais",
-    german: "CV en allemand",
-    view: "Voir le CV",
-    download: "Télécharger le CV",
   },
   de: {
     button: "Lebenslauf herunterladen",
@@ -42,30 +37,45 @@ export default function CVDownload({
   compact = false,
 }: CVDownloadProps) {
   const { i18n } = useTranslation()
+  const { region, config, loading } = useRegion()
+
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const currentLanguage = i18n.language.split("-")[0]
-
   const language =
-    currentLanguage === "fr" || currentLanguage === "de"
-      ? currentLanguage
+    region === "germany" &&
+    i18n.language.split("-")[0] === "de"
+      ? "de"
       : "en"
 
   const text = translations[language]
 
   const documents = [
     {
-      flag: "🇬🇧",
       name: text.english,
-      file: "Mansingh_Suryavanshi_CV_EN.pdf",
+      file: profile.cv.en,
     },
     {
-      flag: "🇩🇪",
       name: text.german,
-      file: "Mansingh_Suryavanshi_CV_DE.pdf",
+      file: profile.cv.de,
     },
   ]
+
+  const buttonClass = `inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition-opacity hover:opacity-80 ${
+    compact
+      ? "px-3 py-2 text-xs"
+      : "px-6 py-4 text-sm"
+  }`
+
+  const buttonStyle = {
+    background: compact
+      ? "transparent"
+      : "var(--accent)",
+    color: compact
+      ? "var(--accent)"
+      : "var(--background)",
+    borderColor: "var(--accent)",
+  }
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -83,18 +93,63 @@ export default function CVDownload({
       }
     }
 
-    document.addEventListener("mousedown", handleOutsideClick)
-    document.addEventListener("keydown", handleEscape)
+    document.addEventListener(
+      "mousedown",
+      handleOutsideClick
+    )
+
+    document.addEventListener(
+      "keydown",
+      handleEscape
+    )
 
     return () => {
       document.removeEventListener(
         "mousedown",
         handleOutsideClick
       )
-      document.removeEventListener("keydown", handleEscape)
+
+      document.removeEventListener(
+        "keydown",
+        handleEscape
+      )
     }
   }, [])
 
+  // Wait until the visitor's region is identified.
+  if (loading) {
+    return (
+      <button
+        type="button"
+        disabled
+        className={`${buttonClass} opacity-50 cursor-wait`}
+        style={buttonStyle}
+      >
+        <Download size={compact ? 16 : 19} />
+        <span>Download CV</span>
+      </button>
+    )
+  }
+
+  // India and international visitors:
+  // Direct CV download without a dropdown.
+  if (region !== "germany") {
+    return (
+      <a
+        href={config.cv}
+        download="Mansingh_Suryavanshi_CV.pdf"
+        aria-label="Download CV"
+        className={buttonClass}
+        style={buttonStyle}
+      >
+        <Download size={compact ? 16 : 19} />
+        <span>Download CV</span>
+      </a>
+    )
+  }
+
+  // German visitors:
+  // English and German CV options.
   return (
     <div ref={containerRef} className="relative">
       <button
@@ -102,24 +157,14 @@ export default function CVDownload({
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label={text.button}
-        className={`inline-flex items-center justify-center gap-2 rounded-xl border font-bold transition-opacity hover:opacity-80 ${
-          compact
-            ? "px-3 py-2 text-xs"
-            : "px-6 py-4 text-sm"
-        }`}
-        style={{
-          background: compact
-            ? "transparent"
-            : "var(--accent)",
-          color: compact
-            ? "var(--accent)"
-            : "var(--background)",
-          borderColor: "var(--accent)",
-        }}
+        className={buttonClass}
+        style={buttonStyle}
       >
         <Download size={compact ? 16 : 19} />
 
-        <span>{compact ? "CV" : text.button}</span>
+        <span>
+          {compact ? "CV" : text.button}
+        </span>
 
         <ChevronDown
           size={15}
@@ -141,67 +186,69 @@ export default function CVDownload({
         >
           <p
             className="px-3 pb-3 pt-2 text-xs font-semibold uppercase tracking-wider"
-            style={{ color: "var(--text-secondary)" }}
+            style={{
+              color: "var(--text-secondary)",
+            }}
           >
             {text.heading}
           </p>
 
           <div className="space-y-2">
-            {documents.map((document) => {
-              const url = `${import.meta.env.BASE_URL}cv/${document.file}`
+            {documents.map((document) => (
+              <div
+                key={document.file}
+                className="flex items-center gap-3 rounded-xl border p-3"
+                style={{
+                  borderColor: "var(--border)",
+                }}
+              >
+                <FileText
+                  size={22}
+                  style={{ color: "var(--accent)" }}
+                />
 
-              return (
-                <div
-                  key={document.file}
-                  className="flex items-center gap-3 rounded-xl border p-3"
-                  style={{ borderColor: "var(--border)" }}
-                >
-                  <span className="text-xl" aria-hidden="true">
-                    {document.flag}
-                  </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold">
+                    {document.name}
+                  </p>
 
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold">
-                      {document.name}
-                    </p>
-
-                    <p
-                      className="mt-1 flex items-center gap-1 text-xs"
-                      style={{
-                        color: "var(--text-secondary)",
-                      }}
-                    >
-                      <FileText size={12} />
-                      PDF
-                    </p>
-                  </div>
-
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={text.view}
-                    aria-label={`${text.view}: ${document.name}`}
-                    className="rounded-lg p-2 hover:opacity-70"
-                    onClick={() => setOpen(false)}
+                  <p
+                    className="mt-1 text-xs"
+                    style={{
+                      color: "var(--text-secondary)",
+                    }}
                   >
-                    <Eye size={18} />
-                  </a>
-
-                  <a
-                    href={url}
-                    download={document.file}
-                    title={text.download}
-                    aria-label={`${text.download}: ${document.name}`}
-                    className="rounded-lg p-2 hover:opacity-70"
-                    style={{ color: "var(--accent)" }}
-                    onClick={() => setOpen(false)}
-                  >
-                    <Download size={18} />
-                  </a>
+                    PDF
+                  </p>
                 </div>
-              )
-            })}
+
+                <a
+                  href={document.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={text.view}
+                  aria-label={`${text.view}: ${document.name}`}
+                  className="rounded-lg p-2 hover:opacity-70"
+                  onClick={() => setOpen(false)}
+                >
+                  <Eye size={18} />
+                </a>
+
+                <a
+                  href={document.file}
+                  download="Mansingh_Suryavanshi_CV.pdf"
+                  title={text.download}
+                  aria-label={`${text.download}: ${document.name}`}
+                  className="rounded-lg p-2 hover:opacity-70"
+                  style={{
+                    color: "var(--accent)",
+                  }}
+                  onClick={() => setOpen(false)}
+                >
+                  <Download size={18} />
+                </a>
+              </div>
+            ))}
           </div>
         </div>
       )}
