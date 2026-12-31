@@ -1,24 +1,14 @@
 export const profile = {
   name: "Mansingh Suryavanshi",
   initials: "MS",
-  title: "Software Engineer & Android Developer",
-  location: "Berlin, Germany",
+  title: "Software Engineer — Android & Automotive",
   experience: "5+",
 
   github: "https://github.com/man90040",
   linkedin: "https://www.linkedin.com/in/ermansingh/",
   email: "man90040@gmail.com",
-  phone: "+491783584869",
-
-  residence: {
-    city: "Berlin",
-    country: "Germany",
-    countryCode: "DE",
-    expectedReturnDate: "2027-01-25",
-  },
 
   contact: {
-    email: "man90040@gmail.com",
     germany: {
       phone: "+491783584869",
       displayPhone: "+49 178 3584869",
@@ -27,14 +17,6 @@ export const profile = {
       phone: "+918126064600",
       displayPhone: "+91 81260 64600",
     },
-  },
-
-  preferences: {
-    defaultLanguage: "en",
-    preferredIndianCity: "Pune",
-    openToRemote: true,
-    openToRelocation: true,
-    openToInternational: true,
   },
 
   cv: {
@@ -46,22 +28,4 @@ export const profile = {
   },
 
   image: "/images/profile.jpg",
-
-  skills: [
-    "Kotlin",
-    "Java",
-    "Android SDK",
-    "Jetpack Compose",
-    "Android Automotive OS",
-    "MVVM",
-    "Clean Architecture",
-    "REST APIs",
-    "Retrofit",
-    "Room",
-    "Firebase",
-    "Git",
-    "Python",
-    "SQL",
-    "PostgreSQL",
-  ],
 }

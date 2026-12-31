@@ -15,36 +15,45 @@ import { profile } from "../data/profile"
 
 const translations = {
   en: {
-    heading: "Let's Connect",
-    subtitle: "Open to new opportunities, collaborations and meaningful engineering challenges.",
+    label: "PROFESSIONAL INQUIRIES",
+    heading: "Professional Contact",
+    subtitle:
+      "Available for software engineering opportunities in Android, automotive and enterprise application development.",
     email: "Email",
     phone: "Phone",
     location: "Location",
-    cta: "Have an opportunity in mind?",
-    description: "I would love to discuss how my experience can contribute to your team.",
-    button: "Send me an email",
+    cta: "Recruitment & Professional Inquiries",
+    description:
+      "For relevant engineering positions, technical interviews or professional inquiries, please contact me directly or download my CV.",
+    button: "Contact via Email",
   },
 
   de: {
+    label: "BERUFLICHE ANFRAGEN",
     heading: "Kontakt",
-    subtitle: "Offen für neue berufliche Möglichkeiten, Zusammenarbeit und spannende technische Herausforderungen.",
+    subtitle:
+      "Offen für berufliche Möglichkeiten in der Android- und Automotive-Softwareentwicklung sowie in der Entwicklung von Unternehmensanwendungen.",
     email: "E-Mail",
     phone: "Telefon",
     location: "Standort",
-    cta: "Haben Sie eine passende Stelle?",
-    description: "Gerne bespreche ich, wie ich meine Erfahrung in Ihr Team einbringen kann.",
-    button: "E-Mail senden",
+    cta: "Bewerbung & berufliche Anfragen",
+    description:
+      "Für passende Entwicklerpositionen, technische Vorstellungsgespräche oder berufliche Anfragen können Sie mich direkt kontaktieren oder meinen Lebenslauf herunterladen.",
+    button: "Per E-Mail kontaktieren",
   },
 
   fr: {
-    heading: "Contact",
-    subtitle: "Ouvert à de nouvelles opportunités, collaborations et défis techniques.",
+    label: "DEMANDES PROFESSIONNELLES",
+    heading: "Contact professionnel",
+    subtitle:
+      "Disponible pour des opportunités en ingénierie logicielle Android, automobile et développement d'applications d'entreprise.",
     email: "E-mail",
     phone: "Téléphone",
     location: "Localisation",
-    cta: "Vous avez une opportunité ?",
-    description: "Je serais ravi de discuter de la manière dont mon expérience pourrait contribuer à votre équipe.",
-    button: "Envoyer un e-mail",
+    cta: "Recrutement et demandes professionnelles",
+    description:
+      "Pour des postes d'ingénieur logiciel, des entretiens techniques ou des demandes professionnelles, vous pouvez me contacter directement ou télécharger mon CV.",
+    button: "Contacter par e-mail",
   },
 }
 
@@ -119,6 +128,13 @@ export default function Contact() {
         viewport={{ once: true }}
         className="mb-12"
       >
+        <p
+          className="mb-3 text-sm font-semibold tracking-widest"
+          style={{ color: "var(--accent)" }}
+        >
+          {t.label}
+        </p>
+
         <h2
           className="mb-4 text-4xl font-bold md:text-5xl"
           style={{ color: "var(--text-primary)" }}
@@ -127,7 +143,7 @@ export default function Contact() {
         </h2>
 
         <p
-          className="max-w-2xl text-lg"
+          className="max-w-3xl leading-relaxed"
           style={{ color: "var(--text-secondary)" }}
         >
           {t.subtitle}
@@ -243,7 +259,7 @@ export default function Contact() {
               className="mb-6 flex items-center gap-2 text-sm font-medium"
               style={{ color: "var(--accent)" }}
             >
-              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-green-500" />
+              <span className="h-2.5 w-2.5 rounded-full bg-green-500" />
 
               <BriefcaseBusiness size={17} />
 
@@ -272,7 +288,7 @@ export default function Contact() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold"
+              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition-opacity hover:opacity-80"
               style={{
                 background: "var(--accent)",
                 color: "var(--background)",

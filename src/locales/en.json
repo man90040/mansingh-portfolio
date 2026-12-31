@@ -8,15 +8,14 @@
     "contact": "Contact"
   },
   "hero": {
-    "status": "Available for opportunities",
-    "greeting": "Hi, I'm",
-    "role": "Software Engineer & Android Developer",
-    "description": "Building reliable mobile applications, automotive software and data-driven solutions with a focus on performance, scalability and user experience.",
+    "status": "Open to professional opportunities",
+    "role": "Software Engineer — Android & Automotive",
+    "description": "Software engineer with over five years of professional experience developing production Android applications, automotive infotainment systems and enterprise software. Specialized in Kotlin, Java, Jetpack Compose, Android Framework and scalable application architecture.",
     "location": "Berlin, Germany",
     "relocation": "Open to relocation",
-    "viewCV": "View my CV",
-    "projects": "Explore projects",
-    "contact": "Contact me",
+    "viewCV": "Download CV",
+    "projects": "View Projects",
+    "contact": "Contact",
     "years": "Years of experience",
     "users": "Daily E-Challan users",
     "automotive": "Automotive engineering"

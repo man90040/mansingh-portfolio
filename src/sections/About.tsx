@@ -11,69 +11,90 @@ import { useRegion } from "../context/RegionContext"
 
 const translations = {
   en: {
-    label: "GET TO KNOW ME",
-    title: "About Me",
-    headline: "Engineering reliable software for real-world challenges.",
+    label: "PROFESSIONAL PROFILE",
+    title: "Engineering Background",
+    headline:
+      "Android engineering across government, automotive and enterprise applications.",
+
     paragraphs: [
-      "I am a software engineer with over five years of Android development experience across government technology, automotive infotainment and enterprise applications.",
-      "My expertise includes Kotlin, Java, Android SDK, modern application architecture, API integration, offline data management and performance optimization.",
-      "I enjoy solving practical business problems through reliable software. My experience includes government traffic enforcement systems, automotive keyboard frameworks and enterprise field-service CRM applications.",
-      "Alongside mobile engineering, I am expanding my capabilities in data analytics, SQL, Python and business intelligence through independent hands-on projects.",
+      "Professional experience spans the development and maintenance of production Android applications, from government traffic enforcement systems to automotive infotainment and enterprise field-service solutions.",
+
+      "Key contributions include a traffic enforcement application supporting approximately 3,400 daily users, Android Automotive OS keyboard framework development for Nissan infotainment systems, and an enterprise CRM application supporting approximately 500 field-service users.",
+
+      "Technical expertise includes Kotlin, Java, Jetpack Compose, AOSP, AAOS, MVVM, Clean Architecture, REST API integration, offline data synchronization, performance optimization and automated testing.",
+
+      "Complementary experience in Python, SQL, PostgreSQL and data analytics through independent engineering projects.",
     ],
+
     areas: [
-      "Mobile Engineering",
-      "Automotive Software",
-      "Enterprise Solutions",
-      "Data Analytics",
+      "Android Engineering",
+      "Automotive & AOSP",
+      "Enterprise Applications",
+      "Data & Backend Engineering",
     ],
+
     years: "Years of Android experience",
-    officers: "Traffic officers supported",
+    officers: "Daily traffic enforcement users",
     users: "Enterprise CRM users",
-    projects: "Independent projects",
+    projects: "Portfolio projects",
   },
 
   fr: {
-    label: "DÉCOUVREZ MON PROFIL",
-    title: "À propos de moi",
-    headline: "Concevoir des logiciels fiables pour des défis concrets.",
+    label: "PROFIL PROFESSIONNEL",
+    title: "Parcours professionnel",
+    headline:
+      "Ingénierie Android dans les secteurs public, automobile et des entreprises.",
+
     paragraphs: [
-      "Je suis ingénieur logiciel avec plus de cinq ans d'expérience en développement Android dans les secteurs public, automobile et des applications d'entreprise.",
-      "Mes compétences comprennent Kotlin, Java, Android SDK, les architectures modernes, l'intégration d'API, la gestion des données hors ligne et l'optimisation des performances.",
-      "J'aime résoudre des problèmes concrets grâce à des logiciels fiables. Mon expérience couvre les systèmes de contrôle routier, les frameworks de clavier automobile et les applications CRM de terrain.",
-      "En parallèle, je développe mes compétences en analyse de données, SQL, Python et business intelligence à travers des projets indépendants.",
+      "Expérience professionnelle dans le développement et la maintenance d'applications Android en production, notamment dans les domaines du contrôle routier, de l'infodivertissement automobile et des solutions d'entreprise.",
+
+      "Contributions à une application de contrôle routier utilisée quotidiennement par environ 3 400 utilisateurs, au développement d'un framework de clavier Android Automotive OS pour Nissan et à une application CRM destinée à environ 500 utilisateurs sur le terrain.",
+
+      "Compétences techniques en Kotlin, Java, Jetpack Compose, AOSP, AAOS, MVVM, Clean Architecture, intégration d'API REST, synchronisation hors ligne, optimisation des performances et tests automatisés.",
+
+      "Expérience complémentaire en Python, SQL, PostgreSQL et analyse de données à travers des projets indépendants.",
     ],
+
     areas: [
-      "Ingénierie mobile",
-      "Logiciels automobiles",
-      "Solutions d'entreprise",
-      "Analyse de données",
+      "Ingénierie Android",
+      "Automobile & AOSP",
+      "Applications d'entreprise",
+      "Données & Backend",
     ],
+
     years: "Années d'expérience Android",
-    officers: "Agents de police accompagnés",
+    officers: "Utilisateurs quotidiens",
     users: "Utilisateurs du CRM",
-    projects: "Projets indépendants",
+    projects: "Projets du portfolio",
   },
 
   de: {
-    label: "LERNEN SIE MICH KENNEN",
-    title: "Über mich",
-    headline: "Zuverlässige Software für reale Herausforderungen.",
+    label: "BERUFLICHES PROFIL",
+    title: "Beruflicher Hintergrund",
+    headline:
+      "Android-Entwicklung für öffentliche Verwaltung, Automotive und Unternehmensanwendungen.",
+
     paragraphs: [
-      "Ich bin Softwareentwickler mit über fünf Jahren Erfahrung in der Android-Entwicklung in den Bereichen öffentliche Verwaltung, Automotive-Infotainment und Unternehmensanwendungen.",
-      "Meine Fachkenntnisse umfassen Kotlin, Java, Android SDK, moderne Softwarearchitekturen, API-Integration, Offline-Datenverwaltung und Performance-Optimierung.",
-      "Ich löse gerne praktische Geschäftsprobleme durch zuverlässige Software. Meine Erfahrung umfasst Verkehrsüberwachungssysteme, Automotive-Tastatur-Frameworks und CRM-Anwendungen für den Außendienst.",
-      "Neben der mobilen Softwareentwicklung erweitere ich meine Kenntnisse in Datenanalyse, SQL, Python und Business Intelligence durch eigenständige Projekte.",
+      "Berufserfahrung in der Entwicklung und Wartung produktiv eingesetzter Android-Anwendungen, insbesondere in den Bereichen Verkehrsüberwachung, Automotive-Infotainment und Außendienstlösungen für Unternehmen.",
+
+      "Zu den wichtigsten Beiträgen zählen eine Verkehrsüberwachungsanwendung mit rund 3.400 täglichen Nutzern, die Entwicklung eines Android Automotive OS Tastatur-Frameworks für Nissan-Infotainmentsysteme sowie eine CRM-Anwendung für rund 500 Außendienstmitarbeiter.",
+
+      "Technische Schwerpunkte sind Kotlin, Java, Jetpack Compose, AOSP, AAOS, MVVM, Clean Architecture, REST-API-Integration, Offline-Datensynchronisation, Performance-Optimierung und automatisierte Tests.",
+
+      "Ergänzende Erfahrung in Python, SQL, PostgreSQL und Datenanalyse durch eigenständig entwickelte Softwareprojekte.",
     ],
+
     areas: [
-      "Mobile Softwareentwicklung",
-      "Automotive-Software",
-      "Unternehmenslösungen",
-      "Datenanalyse",
+      "Android-Entwicklung",
+      "Automotive & AOSP",
+      "Unternehmensanwendungen",
+      "Daten & Backend",
     ],
+
     years: "Jahre Android-Erfahrung",
-    officers: "Unterstützte Verkehrspolizisten",
+    officers: "Tägliche Nutzer der Verkehrsüberwachung",
     users: "CRM-Anwender",
-    projects: "Eigenständige Projekte",
+    projects: "Portfolio-Projekte",
   },
 }
 
@@ -86,7 +107,7 @@ const icons = [
 
 export default function About() {
   const { i18n } = useTranslation()
-  const { region, loading } = useRegion()
+  const { region } = useRegion()
 
   const currentLanguage = i18n.language.split("-")[0]
 
@@ -96,19 +117,6 @@ export default function About() {
       : "en"
 
   const text = translations[language]
-
-  const regionalParagraph =
-    region === "india"
-      ? "I am open to challenging software engineering opportunities, with a preference for Pune, and flexible regarding relocation and remote work."
-      : region === "germany"
-        ? language === "de"
-          ? "Derzeit lebe ich in Berlin und bin offen für berufliche Möglichkeiten sowie einen Umzug innerhalb Deutschlands."
-          : "Currently based in Berlin, Germany, I am open to software engineering opportunities and relocation across Germany."
-        : "I am open to international software engineering opportunities, remote collaboration and relocation, with a strong interest in building impactful technology products."
-
-  const paragraphs = loading
-    ? text.paragraphs
-    : [...text.paragraphs, regionalParagraph]
 
   const stats = [
     { value: "5+", label: text.years },
@@ -145,7 +153,7 @@ export default function About() {
             </h3>
 
             <div className="space-y-5">
-              {paragraphs.map((paragraph, index) => (
+              {text.paragraphs.map((paragraph, index) => (
                 <p
                   key={index}
                   className="leading-relaxed"

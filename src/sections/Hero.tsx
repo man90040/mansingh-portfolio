@@ -21,24 +21,30 @@ export default function Hero() {
     region === "germany" &&
     i18n.language.split("-")[0] === "de"
 
+  const language = isGerman ? "de" : "en"
+
+  const translate = (key: string) =>
+    t(key, { lng: language })
+
   const status =
     region === "india"
       ? config.headline
       : region === "germany"
         ? isGerman
-          ? "Offen für neue Herausforderungen"
+          ? translate("hero.status")
           : "Open to Work"
         : "Open to Global Opportunities"
 
-  const location =
-    region === "germany" && isGerman
-      ? "Berlin, Deutschland"
-      : config.location
+  const location = isGerman
+    ? translate("hero.location")
+    : config.location
 
-  const relocation =
-    region === "germany" && isGerman
-      ? "Deutschlandweit umzugsbereit"
-      : config.relocation
+  const relocation = isGerman
+    ? translate("hero.relocation")
+    : config.relocation
+
+  const role = translate("hero.role")
+  const description = translate("hero.description")
 
   return (
     <section
@@ -60,28 +66,21 @@ export default function Hero() {
                 borderColor: "var(--border)",
               }}
             >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
               {status}
             </div>
           )}
-
-          <p
-            className="mb-3 text-xl"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            {t("hero.greeting")}
-          </p>
 
           <h1 className="text-5xl font-extrabold leading-tight tracking-tight md:text-7xl">
             Mansingh
             <br />
             <span style={{ color: "var(--accent)" }}>
-              Suryavanshi.
+              Suryavanshi
             </span>
           </h1>
 
           <h2 className="mt-6 text-xl font-semibold md:text-2xl">
-            {t("hero.role")}
+            {role}
           </h2>
 
           <p
@@ -90,7 +89,7 @@ export default function Hero() {
               color: "var(--text-secondary)",
             }}
           >
-            {t("hero.description")}
+            {description}
           </p>
 
           {!loading && (
@@ -122,7 +121,7 @@ export default function Hero() {
                 color: "var(--text-primary)",
               }}
             >
-              {t("hero.projects")}
+              {translate("hero.projects")}
               <ArrowRight size={17} />
             </a>
 
@@ -158,9 +157,11 @@ export default function Hero() {
             }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/profile.jpg`}
-              alt="Mansingh Suryavanshi"
+              src={profile.image}
+              alt={profile.name}
               className="h-full w-full object-cover object-top"
+              width={160}
+              height={160}
             />
           </div>
 
@@ -169,17 +170,17 @@ export default function Hero() {
               {
                 icon: Code2,
                 value: profile.experience,
-                label: t("hero.years"),
+                label: translate("hero.years"),
               },
               {
                 icon: Smartphone,
                 value: "3,400",
-                label: t("hero.users"),
+                label: translate("hero.users"),
               },
               {
                 icon: CarFront,
                 value: "AAOS",
-                label: t("hero.automotive"),
+                label: translate("hero.automotive"),
               },
             ].map(({ icon: Icon, value, label }) => (
               <div

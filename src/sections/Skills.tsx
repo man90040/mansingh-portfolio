@@ -11,34 +11,36 @@ import {
 
 const translations = {
   en: {
-    label: "MY TECHNICAL TOOLKIT",
+    label: "ENGINEERING COMPETENCIES",
     title: "Technical Skills",
     subtitle:
-      "Technologies, frameworks and tools I use to build reliable software and data-driven solutions.",
+      "Core expertise in Android and automotive software engineering, supported by experience in software architecture, system integration, testing and complementary backend and data technologies.",
     core: "Core expertise",
     professional: "Professional experience",
-    applied: "Applied experience",
-    developing: "Developing expertise",
+    applied: "Professional & project experience",
+    developing: "Complementary skills",
   },
+
   fr: {
-    label: "MES COMPÉTENCES TECHNIQUES",
+    label: "COMPÉTENCES EN INGÉNIERIE",
     title: "Compétences techniques",
     subtitle:
-      "Technologies, frameworks et outils que j'utilise pour créer des logiciels fiables et des solutions basées sur les données.",
+      "Expertise principale en ingénierie Android et automobile, complétée par des compétences en architecture logicielle, intégration de systèmes, tests, développement backend et technologies de données.",
     core: "Expertise principale",
     professional: "Expérience professionnelle",
-    applied: "Expérience pratique",
-    developing: "Compétences en développement",
+    applied: "Expérience professionnelle et projets",
+    developing: "Compétences complémentaires",
   },
+
   de: {
-    label: "MEIN TECHNISCHES TOOLKIT",
+    label: "ENGINEERING-KOMPETENZEN",
     title: "Technische Kenntnisse",
     subtitle:
-      "Technologien, Frameworks und Werkzeuge, die ich zur Entwicklung zuverlässiger Software und datenbasierter Lösungen verwende.",
+      "Kernkompetenzen in der Android- und Automotive-Softwareentwicklung, ergänzt durch Erfahrung in Softwarearchitektur, Systemintegration, Tests sowie Backend- und Datentechnologien.",
     core: "Kernkompetenz",
     professional: "Berufserfahrung",
-    applied: "Praktische Erfahrung",
-    developing: "Kenntnisse im Aufbau",
+    applied: "Berufs- und Projekterfahrung",
+    developing: "Ergänzende Kenntnisse",
   },
 }
 
@@ -47,118 +49,142 @@ const skillGroups = [
     id: "mobile",
     icon: Smartphone,
     level: "core",
+
     title: {
-      en: "Mobile Development",
-      fr: "Développement mobile",
-      de: "Mobile Entwicklung",
+      en: "Android Engineering",
+      fr: "Ingénierie Android",
+      de: "Android-Entwicklung",
     },
+
     skills: [
       "Kotlin",
       "Java",
       "Android SDK",
       "Jetpack Compose",
-      "XML",
+      "Material 3",
       "AndroidX",
-      "Material Design 3",
+      "XML",
       "Jetpack Navigation",
     ],
   },
+
   {
     id: "architecture",
     icon: Layers,
     level: "core",
+
     title: {
       en: "Software Architecture",
       fr: "Architecture logicielle",
       de: "Softwarearchitektur",
     },
+
     skills: [
       "MVVM",
       "Clean Architecture",
       "Hilt",
+      "Dagger",
       "Dependency Injection",
       "Coroutines",
+      "Flow",
       "StateFlow",
       "WorkManager",
       "OOP",
     ],
   },
+
   {
     id: "automotive",
     icon: CarFront,
     level: "professional",
+
     title: {
-      en: "Automotive Engineering",
-      fr: "Ingénierie automobile",
-      de: "Automotive Engineering",
+      en: "Automotive & Android Framework",
+      fr: "Automobile et framework Android",
+      de: "Automotive & Android-Framework",
     },
+
     skills: [
-      "Android Automotive OS",
+      "AOSP",
+      "Android Automotive OS (AAOS)",
       "Android Framework",
       "IME",
       "Infotainment Systems",
       "Multilingual Input",
     ],
   },
+
   {
     id: "database",
     icon: Database,
-    level: "applied",
+    level: "professional",
+
     title: {
-      en: "Databases & APIs",
-      fr: "Bases de données et API",
-      de: "Datenbanken & APIs",
+      en: "API Integration & Data Persistence",
+      fr: "Intégration API et persistance des données",
+      de: "API-Integration & Datenpersistenz",
     },
+
     skills: [
+      "REST APIs",
+      "Retrofit",
+      "JSON",
       "Room",
       "SQLite",
-      "PostgreSQL",
-      "Retrofit",
-      "REST APIs",
-      "JSON",
       "Firebase",
       "Offline Data Sync",
     ],
   },
-  {
-    id: "analytics",
-    icon: ChartNoAxesCombined,
-    level: "developing",
-    title: {
-      en: "Data Analytics",
-      fr: "Analyse de données",
-      de: "Datenanalyse",
-    },
-    skills: [
-      "Python",
-      "SQL",
-      "Pandas",
-      "Power BI (Basic)",
-      "Excel",
-      "Streamlit",
-      "Data Visualization",
-      "Business Intelligence",
-    ],
-  },
+
   {
     id: "tools",
     icon: Terminal,
     level: "applied",
+
     title: {
-      en: "Development & Testing",
-      fr: "Développement et tests",
-      de: "Entwicklung & Tests",
+      en: "Testing, CI/CD & Development",
+      fr: "Tests, CI/CD et développement",
+      de: "Tests, CI/CD & Entwicklung",
     },
+
     skills: [
+      "JUnit",
+      "Espresso",
+      "Jenkins",
+      "GitHub Actions",
       "Git",
       "GitHub",
-      "GitHub Actions",
       "Gradle",
-      "JUnit",
       "Android Studio",
       "VS Code",
       "Debugging",
       "Performance Optimization",
+    ],
+  },
+
+  {
+    id: "analytics",
+    icon: ChartNoAxesCombined,
+    level: "developing",
+
+    title: {
+      en: "Backend & Data Analytics",
+      fr: "Backend et analyse de données",
+      de: "Backend & Datenanalyse",
+    },
+
+    skills: [
+      "Python",
+      "SQL",
+      "FastAPI",
+      "PostgreSQL",
+      "Pandas",
+      "Streamlit",
+      "Docker",
+      "Excel",
+      "Power BI (Basic)",
+      "Data Visualization",
+      "Business Intelligence",
     ],
   },
 ] as const

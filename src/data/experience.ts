@@ -10,19 +10,24 @@ export const experience = [
       de: "Android-Softwareentwickler",
     },
     description: {
-      en: "Developed and maintained production Android applications, including a government traffic enforcement platform supporting approximately 3,400 traffic police officers.",
-      fr: "Développement et maintenance d'applications Android en production, notamment une plateforme gouvernementale utilisée par environ 3 400 agents de police routière.",
-      de: "Entwicklung und Wartung produktiver Android-Anwendungen, darunter eine staatliche Verkehrsüberwachungsplattform für rund 3.400 Verkehrspolizisten.",
+      en: "Developed and maintained production Android applications for government and enterprise environments, including a traffic enforcement platform supporting approximately 3,400 daily users. Contributed to core application modules, REST API integration, local data management, application architecture, debugging and performance optimization.",
+
+      fr: "Développement et maintenance d'applications Android en production pour les secteurs public et privé, notamment une plateforme de contrôle routier utilisée quotidiennement par environ 3 400 utilisateurs. Contribution aux modules principaux, à l'intégration d'API REST, à la gestion des données locales, à l'architecture applicative, au débogage et à l'optimisation des performances.",
+
+      de: "Entwicklung und Wartung produktiv eingesetzter Android-Anwendungen für öffentliche Einrichtungen und Unternehmen, darunter eine Verkehrsüberwachungsplattform mit rund 3.400 täglichen Nutzern. Mitarbeit an zentralen Anwendungsmodulen, REST-API-Integration, lokaler Datenverwaltung, Anwendungsarchitektur, Debugging und Performance-Optimierung.",
     },
     technologies: [
       "Kotlin",
       "Java",
       "Android SDK",
-      "REST APIs",
-      "SQLite",
       "MVVM",
+      "REST APIs",
+      "Retrofit",
+      "SQLite",
+      "Performance Optimization",
     ],
   },
+
   {
     id: "sellcraft",
     company: "Sellcraft Global Solutions Pvt. Ltd.",
@@ -35,17 +40,22 @@ export const experience = [
       de: "Android-Softwareentwickler (AAOS)",
     },
     description: {
-      en: "Contributed to multilingual keyboard framework development for Nissan's global Android Automotive infotainment platform.",
-      fr: "Contribution au développement d'un framework de clavier multilingue pour la plateforme mondiale d'infodivertissement Android Automotive de Nissan.",
-      de: "Mitentwicklung eines mehrsprachigen Tastatur-Frameworks für die globale Android-Automotive-Infotainment-Plattform von Nissan.",
+      en: "Contributed to the development of a multilingual keyboard framework for Nissan's global Android Automotive OS infotainment platform. Focused on Android Framework development, input method functionality and keyboard integration within an automotive software environment.",
+
+      fr: "Contribution au développement d'un framework de clavier multilingue pour la plateforme mondiale d'infodivertissement Android Automotive OS de Nissan. Développement au niveau du framework Android, fonctionnalités de saisie et intégration du clavier dans un environnement logiciel automobile.",
+
+      de: "Mitentwicklung eines mehrsprachigen Tastatur-Frameworks für die globale Android Automotive OS Infotainment-Plattform von Nissan. Schwerpunkte waren die Entwicklung auf Android-Framework-Ebene, Eingabemethoden und Tastaturintegration in einer Automotive-Softwareumgebung.",
     },
     technologies: [
-      "Android Automotive",
+      "Android Automotive OS",
+      "AOSP",
       "Java",
       "Android Framework",
       "IME",
+      "Automotive Infotainment",
     ],
   },
+
   {
     id: "blucor",
     company: "BluCor Systems Pvt. Ltd.",
@@ -57,35 +67,46 @@ export const experience = [
       de: "Android-Entwickler",
     },
     description: {
-      en: "Worked on Android application development, mobile functionality and application integration.",
-      fr: "Développement d'applications Android, de fonctionnalités mobiles et d'intégrations applicatives.",
-      de: "Entwicklung von Android-Anwendungen, mobilen Funktionen und Anwendungsintegrationen.",
+      en: "Developed Android application features using Java, Android SDK and XML. Contributed to mobile user interfaces, application functionality and integration of software components.",
+
+      fr: "Développement de fonctionnalités Android avec Java, Android SDK et XML. Contribution aux interfaces utilisateur mobiles, aux fonctionnalités applicatives et à l'intégration de composants logiciels.",
+
+      de: "Entwicklung von Android-Anwendungsfunktionen mit Java, Android SDK und XML. Mitarbeit an mobilen Benutzeroberflächen, Anwendungsfunktionen und der Integration von Softwarekomponenten.",
     },
-    technologies: ["Android SDK", "Java", "XML"],
+    technologies: [
+      "Android SDK",
+      "Java",
+      "XML",
+      "Android UI",
+    ],
   },
+
   {
-  id: "quagnitia",
-  company: "Quagnitia Learning Pvt. Ltd.",
-  period: "01/2020 – 01/2021",
-  location: "India",
-  role: {
-    en: "Junior Android Developer",
-    fr: "Développeur Android junior",
-    de: "Junior Android-Entwickler",
+    id: "quagnitia",
+    company: "Quagnitia Learning Pvt. Ltd.",
+    period: "01/2020 – 01/2021",
+    location: "India",
+    role: {
+      en: "Junior Android Developer",
+      fr: "Développeur Android junior",
+      de: "Junior Android-Entwickler",
+    },
+    description: {
+      en: "Implemented reusable Android UI components and application features using Java, Android SDK and XML. Integrated REST APIs and Firebase services, and collaborated with senior engineers on debugging, testing and application maintenance.",
+
+      fr: "Développement de composants d'interface Android réutilisables et de fonctionnalités applicatives avec Java, Android SDK et XML. Intégration d'API REST et de services Firebase, en collaboration avec des ingénieurs expérimentés pour le débogage, les tests et la maintenance.",
+
+      de: "Entwicklung wiederverwendbarer Android-UI-Komponenten und Anwendungsfunktionen mit Java, Android SDK und XML. Integration von REST-APIs und Firebase-Diensten sowie Zusammenarbeit mit erfahrenen Entwicklern bei Debugging, Tests und Anwendungswartung.",
+    },
+    technologies: [
+      "Android SDK",
+      "Java",
+      "XML",
+      "REST APIs",
+      "Firebase",
+      "Debugging",
+    ],
   },
-  description: {
-    en: "Developed reusable Android UI components and application features using Java, Android SDK, XML, REST APIs and Firebase. Collaborated with senior developers on debugging, testing and application maintenance.",
-    fr: "Développement de composants Android réutilisables et de fonctionnalités avec Java, Android SDK, XML, API REST et Firebase. Collaboration avec les développeurs seniors pour le débogage, les tests et la maintenance.",
-    de: "Entwicklung wiederverwendbarer Android-UI-Komponenten und Anwendungsfunktionen mit Java, Android SDK, XML, REST-APIs und Firebase. Zusammenarbeit mit erfahrenen Entwicklern bei Debugging, Tests und Anwendungswartung.",
-  },
-  technologies: [
-    "Android SDK",
-    "Java",
-    "XML",
-    "REST APIs",
-    "Firebase",
-  ],
-},
 
   {
     id: "qsp",
@@ -98,9 +119,11 @@ export const experience = [
       de: "Softwareentwickler – Automatisierung und mobile Tests",
     },
     description: {
-      en: "Worked on software quality assurance, automation and mobile application testing.",
-      fr: "Travail sur l'assurance qualité logicielle, l'automatisation et les tests d'applications mobiles.",
-      de: "Tätigkeit in der Softwarequalitätssicherung, Automatisierung und beim Testen mobiler Anwendungen.",
+      en: "Contributed to software quality assurance through mobile application testing and test automation, supporting the validation of application functionality and software quality.",
+
+      fr: "Contribution à l'assurance qualité logicielle par les tests d'applications mobiles et l'automatisation des tests, afin de valider les fonctionnalités et la qualité des logiciels.",
+
+      de: "Mitarbeit an der Softwarequalitätssicherung durch mobile Anwendungstests und Testautomatisierung zur Überprüfung von Anwendungsfunktionen und Softwarequalität.",
     },
     technologies: [
       "Software Testing",
@@ -108,6 +131,7 @@ export const experience = [
       "Mobile Testing",
     ],
   },
+
   {
     id: "shivam",
     company: "Shivam Infocom Pvt. Ltd.",
@@ -119,9 +143,11 @@ export const experience = [
       de: "Drive-Test-Ingenieur (HF-Ingenieur)",
     },
     description: {
-      en: "Worked in telecommunications engineering, radio frequency testing and mobile network performance assessment.",
-      fr: "Travail dans l'ingénierie des télécommunications, les tests radiofréquence et l'évaluation des performances réseau.",
-      de: "Tätigkeit in der Telekommunikationstechnik, Hochfrequenzmessung und Bewertung der Mobilfunknetzleistung.",
+      en: "Performed radio frequency testing and mobile network performance assessments within telecommunications engineering projects.",
+
+      fr: "Réalisation de tests radiofréquence et d'évaluations des performances des réseaux mobiles dans le cadre de projets d'ingénierie des télécommunications.",
+
+      de: "Durchführung von Hochfrequenzmessungen und Bewertungen der Mobilfunknetzleistung im Rahmen von Telekommunikationsprojekten.",
     },
     technologies: [
       "Telecommunications",
